@@ -1,0 +1,62 @@
+{
+  "name": "shadow-finder",
+  "version": "0.1.0",
+  "description": "A macOS Finder-inspired file manager with an integrated terminal.",
+  "main": "out/main/index.js",
+  "author": "shikui",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "start": "electron-vite preview",
+    "build": "npm run typecheck && electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package:mac": "npm run build && electron-builder --mac"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "lucide-react": "1.24.0",
+    "node-pty": "1.1.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.1.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "4.3.4",
+    "electron": "43.1.1",
+    "electron-builder": "26.0.12",
+    "electron-builder-squirrel-windows": "26.0.12",
+    "electron-vite": "5.0.0",
+    "jsdom": "29.1.1",
+    "typescript": "5.9.3",
+    "vite": "6.1.0",
+    "vitest": "3.2.4"
+  },
+  "overrides": {
+    "app-builder-lib": "26.0.12",
+    "dmg-builder": "26.0.12",
+    "electron-builder-squirrel-windows": "26.0.12"
+  },
+  "build": {
+    "appId": "dev.kuigoo.shadowfinder",
+    "productName": "Shadow Finder",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.icns",
+      "target": "dir",
+      "identity": null
+    }
+  }
+}
